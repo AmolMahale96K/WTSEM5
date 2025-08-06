@@ -1,0 +1,21 @@
+ul{
+    background-color:aquamarine;
+    color: brown;
+    font-size:40px;
+}
+ol{
+    background-color: blueviolet;
+    color: white;
+    font-size: 30px;
+    font-family:Arial;
+}
+ul[type=square]{
+    background-color: chocolate;
+    color: aqua;
+    font-size: 50px;
+}
+ul[type=circle]{
+    background-color: darkmagenta;
+    color: beige;
+    font-family:cursive ;
+}

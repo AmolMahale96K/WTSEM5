@@ -1,0 +1,145 @@
+C:\Users\hp>psql -U postgres
+Password for user postgres:
+psql (9.4.0)
+WARNING: Console code page (437) differs from Windows code page (1252)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+Type "help" for help.
+
+postgres=# \l
+                                            List of databases
+      Name       |  Owner   | Encoding |      Collate       |       Ctype        |   Access privileges
+-----------------+----------+----------+--------------------+--------------------+-----------------------
+ alterqueriesnsg | postgres | UTF8     | English_India.1252 | English_India.1252 |
+ event_committee | postgres | UTF8     | English_India.1252 | English_India.1252 |
+ movie_actor     | postgres | UTF8     | English_India.1252 | English_India.1252 |
+ nsg             | postgres | UTF8     | English_India.1252 | English_India.1252 |
+ postgres        | postgres | UTF8     | English_India.1252 | English_India.1252 |
+ stud_comp       | postgres | UTF8     | English_India.1252 | English_India.1252 |
+ template0       | postgres | UTF8     | English_India.1252 | English_India.1252 | =c/postgres          +
+                 |          |          |                    |                    | postgres=CTc/postgres
+ template1       | postgres | UTF8     | English_India.1252 | English_India.1252 | =c/postgres          +
+                 |          |          |                    |                    | postgres=CTc/postgres
+ ty2022          | postgres | UTF8     | English_India.1252 | English_India.1252 |
+(9 rows)
+
+
+postgres=# create database prop_owner; 
+CREATE DATABASE
+postgres=# \c prop_owner;
+WARNING: Console code page (437) differs from Windows code page (1252)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+You are now connected to database "prop_owner" as user "postgres".
+prop_owner=# create table owner(oname text primary key,address text,phoneno int);
+CREATE TABLE
+prop_owner=# create table property(oname text references owner(oname) on delete cascade on update cascade,pno int primary key, desc text,area text);
+ERROR:  syntax error at or near "desc"
+LINE 1: ...te cascade on update cascade,pno int primary key, desc text,...
+                                                             ^
+prop_owner=# create table property(oname text references owner(oname) on delete cascade on update cascade,pno int primary key, description text,area text);
+CREATE TABLE
+prop_owner=# \d owner;
+     Table "public.owner"
+ Column  |  Type   | Modifiers
+---------+---------+-----------
+ oname   | text    | not null
+ address | text    |
+ phoneno | integer |
+Indexes:
+    "owner_pkey" PRIMARY KEY, btree (oname)
+Referenced by:
+    TABLE "property" CONSTRAINT "property_oname_fkey" FOREIGN KEY (oname) REFERENCES owner(oname) ON UPDATE CASCADE ON DELETE CASCADE
+
+
+prop_owner=# \d property
+      Table "public.property"
+   Column    |  Type   | Modifiers
+-------------+---------+-----------
+ oname       | text    |
+ pno         | integer | not null
+ description | text    |
+ area        | text    |
+Indexes:
+    "property_pkey" PRIMARY KEY, btree (pno)
+Foreign-key constraints:
+    "property_oname_fkey" FOREIGN KEY (oname) REFERENCES owner(oname) ON UPDATE CASCADE ON DELETE CASCADE
+
+
+prop_owner=# insert into owner values('Siya','pune',12345678);
+INSERT 0 1
+prop_owner=# insert into owner values('Riya','pune',98764453);
+INSERT 0 1
+prop_owner=# insert into owner values('Priya','nashik',1234);
+INSERT 0 1
+prop_owner=# insert into property values('Siya',111,'old','20sq feet');
+INSERT 0 1
+prop_owner=# insert into property values('Priya',222,'new','230sq feet');
+INSERT 0 1
+prop_owner=# insert into property values('Riya',333,'new','20sq feet');
+INSERT 0 1
+prop_owner=# select * from owner;
+ oname | address | phoneno
+-------+---------+----------
+ Siya  | pune    | 12345678
+ Riya  | pune    | 98764453
+ Priya | nashik  |     1234
+(3 rows)
+
+
+prop_owner=# select * from property;
+ oname | pno | description |    area
+-------+-----+-------------+------------
+ Siya  | 111 | old         | 20sq feet
+ Priya | 222 | new         | 230sq feet
+ Riya  | 333 | new         | 20sq feet
+(3 rows)
+
+
+prop_owner=# insert into property values('Riya',444,'old','10sq feet');
+INSERT 0 1
+prop_owner=# insert into property values('Siya',555,'new','25sq feet');
+INSERT 0 1
+prop_owner=# select * from property;
+ oname | pno | description |    area
+-------+-----+-------------+------------
+ Siya  | 111 | old         | 20sq feet
+ Priya | 222 | new         | 230sq feet
+ Riya  | 333 | new         | 20sq feet
+ Riya  | 444 | old         | 10sq feet
+ Siya  | 555 | new         | 25sq feet
+(5 rows)
+
+
+prop_owner=# select * from owner,property where owner.oname = property.oname;
+ oname | address | phoneno  | oname | pno | description |    area
+-------+---------+----------+-------+-----+-------------+------------
+ Siya  | pune    | 12345678 | Siya  | 111 | old         | 20sq feet
+ Priya | nashik  |     1234 | Priya | 222 | new         | 230sq feet
+ Riya  | pune    | 98764453 | Riya  | 333 | new         | 20sq feet
+ Riya  | pune    | 98764453 | Riya  | 444 | old         | 10sq feet
+ Siya  | pune    | 12345678 | Siya  | 555 | new         | 25sq feet
+(5 rows)
+
+
+prop_owner=# select * from owner,property where owner.oname = property.oname and oname='Siya';
+ERROR:  column reference "oname" is ambiguous
+LINE 1: ...r,property where owner.oname = property.oname and oname='Siy...
+                                                             ^
+prop_owner=# select * from owner,property where owner.oname = property.oname and owner.oname='Siya';
+ oname | address | phoneno  | oname | pno | description |   area
+-------+---------+----------+-------+-----+-------------+-----------
+ Siya  | pune    | 12345678 | Siya  | 111 | old         | 20sq feet
+ Siya  | pune    | 12345678 | Siya  | 555 | new         | 25sq feet
+(2 rows)
+
+
+prop_owner=# select owner.oname,address,pno,description,area from owner,property where owner.oname = property.oname and owner.oname='Siya';
+ oname | address | pno | description |   area
+-------+---------+-----+-------------+-----------
+ Siya  | pune    | 111 | old         | 20sq feet
+ Siya  | pune    | 555 | new         | 25sq feet
+(2 rows)
+
+
+prop_owner=#

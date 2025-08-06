@@ -1,0 +1,160 @@
+create database student_competition;
+create table student(sid integer primary key,sname varchar(20),sclass varchar(10));
+create table competition(cno integer primary key,cname varchar(20),ctype varchar(20));
+create table stud_comp(stid integer references student,cmpno integer references competition,rank integer, year integer);
+desc student;
+desc competition;
+desc stud_comp;
+
+insert into student values(1,"Ramesh","TYBCS");
+insert into student values(2,"Mukesh","FYBCS");
+insert into student values(3,"Sakshi","TYBCA");
+
+insert into competition values(100,"PUBG","indoor");
+insert into competition values(101,"Chess","indoor");
+insert into competition values(103,"Running","outdoor");
+
+insert into stud_comp values(1,100,1,2018);
+insert into stud_comp values(2,101,1,2012);
+insert into stud_comp values(3,101,1,2012);
+insert into stud_comp values(3,102,1,2014);
+
+select * from student,competition,stud_comp where cname='PUBG' and rank = 1 and stid=sid and cno=cmpno;
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+C:\Users\hp>psql -U postgres
+Password for user postgres:
+psql (9.4.0)
+WARNING: Console code page (437) differs from Windows code page (1252)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+Type "help" for help.
+
+postgres=# \c stud_comp;
+WARNING: Console code page (437) differs from Windows code page (1252)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+You are now connected to database "stud_comp" as user "postgres".
+stud_comp=# create table student(sid integer primary key, sname varchar(20),sclass varchar(20));
+CREATE TABLE
+stud_comp=# create table competition(cid int primary key,cname varchar(20),ctype varchar(20));
+CREATE TABLE
+stud_comp=# create table stud_comp(sid int references student(sid) on delete cascade,cid int references competition(cid) on delete cascade,rank int,year int);
+CREATE TABLE
+stud_comp=# \d student;
+           Table "public.student"
+ Column |         Type          | Modifiers
+--------+-----------------------+-----------
+ sid    | integer               | not null
+ sname  | character varying(20) |
+ sclass | character varying(20) |
+Indexes:
+    "student_pkey" PRIMARY KEY, btree (sid)
+Referenced by:
+    TABLE "stud_comp" CONSTRAINT "stud_comp_sid_fkey" FOREIGN KEY (sid) REFERENCES student(sid) ON DELETE CASCADE
+
+
+stud_comp=# \d competition;
+         Table "public.competition"
+ Column |         Type          | Modifiers
+--------+-----------------------+-----------
+ cid    | integer               | not null
+ cname  | character varying(20) |
+ ctype  | character varying(20) |
+Indexes:
+    "competition_pkey" PRIMARY KEY, btree (cid)
+Referenced by:
+    TABLE "stud_comp" CONSTRAINT "stud_comp_cid_fkey" FOREIGN KEY (cid) REFERENCES competition(cid) ON DELETE CASCADE
+
+
+stud_comp=# \d stud_Comp;
+   Table "public.stud_comp"
+ Column |  Type   | Modifiers
+--------+---------+-----------
+ sid    | integer |
+ cid    | integer |
+ rank   | integer |
+ year   | integer |
+Foreign-key constraints:
+    "stud_comp_cid_fkey" FOREIGN KEY (cid) REFERENCES competition(cid) ON DELETE CASCADE
+    "stud_comp_sid_fkey" FOREIGN KEY (sid) REFERENCES student(sid) ON DELETE CASCADE
+
+stud_comp=#
+stud_comp=# insert into student values(1,'Trupti','SYMCA');
+INSERT 0 1
+stud_comp=# insert into student values(2,'Priya','FYMCA');
+INSERT 0 1
+stud_comp=# insert into student values(3,'Harpreti','SYMCS');
+INSERT 0 1
+stud_comp=# insert into student values(4,'Mona','SYBCS');
+INSERT 0 1
+stud_comp=# insert into student values(5,'Sona','FYBCA');
+INSERT 0 1
+stud_comp=# insert into competition values(111,'Cricket','outdoor');
+INSERT 0 1
+stud_comp=# insert into competition values(222,'Chess','indoor');
+INSERT 0 1
+stud_comp=# insert into competition values(333,'running','outdoor');
+INSERT 0 1
+stud_comp=# insert into competition values(444,'badminton','outdoor');
+INSERT 0 1
+stud_comp=# insert into competition values(555,'carrom board','indoor');
+INSERT 0 1
+stud_comp=# select * from stud_comp;
+ sid | cid | rank | year
+-----+-----+------+------
+(0 rows)
+
+
+stud_comp=# insert into stud_comp values(1,444,1,2020);
+INSERT 0 1
+stud_comp=# insert into stud_comp values(2,555,1,2018);
+INSERT 0 1
+stud_comp=# insert into stud_comp values(3,222,1,2010);
+INSERT 0 1
+stud_comp=# insert into stud_comp values(4,333,1,2017);
+INSERT 0 1
+stud_comp=# insert into stud_comp values(5,111,1,2008);
+INSERT 0 1
+stud_comp=# select * from student;
+ sid |  sname   | sclass
+-----+----------+--------
+   1 | Trupti   | SYMCA
+   2 | Priya    | FYMCA
+   3 | Harpreti | SYMCS
+   4 | Mona     | SYBCS
+   5 | Sona     | FYBCA
+(5 rows)
+
+
+stud_comp=# select * from competition;
+ cid |    cname     |  ctype
+-----+--------------+---------
+ 111 | Cricket      | outdoor
+ 222 | Chess        | indoor
+ 333 | running      | outdoor
+ 444 | badminton    | outdoor
+ 555 | carrom board | indoor
+(5 rows)
+
+
+stud_comp=# select * from stud_comp;
+ sid | cid | rank | year
+-----+-----+------+------
+   1 | 444 |    1 | 2020
+   2 | 555 |    1 | 2018
+   3 | 222 |    1 | 2010
+   4 | 333 |    1 | 2017
+   5 | 111 |    1 | 2008
+(5 rows)
+
+stud_comp=# select * from student,competition,stud_comp where cname = 'Chess' and rank =1 and student.sid = stud_comp.sid and competition.cid = stud_comp.cid;
+
+
+
+
+
+
+
+
+

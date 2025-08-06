@@ -1,0 +1,33 @@
+<!-- 1. Write a PHP script for the following: Design a form to accept two strings from the user. 
+a. Find whether the small string appears at the start of the large string. 
+b. Find the position of the small string in the big string. 
+c. Compare both the string for first n characters, also the comparison should not be case sensitive. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="q1.php">
+        ENTER FIRST STRING 
+        <input type="text" name="str1"> <br>
+        ENTER SECOND STRING 
+        <input type="text" name="str2"> <br>
+
+        SELECT YOUR OPERATION <br>
+        <input type="radio" name="op" value="1">Find whether the small string appears at the start of the large string.</input> <br>
+
+        <input type="radio" name="op" value="2">Find the position of the small string in the big string.</input> <br> 
+
+        <input type="radio" name="op" value="3">Compare both the string for first n characters, also the comparison should not be case sensitive.</input> <br>
+
+        ENTER NO OF CHARACTERS TO COMPARE 
+        <input type="text" name="n"> <br>
+
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>

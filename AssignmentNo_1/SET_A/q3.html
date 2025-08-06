@@ -1,0 +1,65 @@
+<!-- Q3. Write a HTML script to design the following screen -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header and Footer</title>
+</head>
+<style>
+    header{
+        display: block; 
+        font-size: 50px;
+        border: 1px solid black;
+    }
+    body{
+        border: 1px solid black;
+        /* position: fixed; */
+        position: static;
+    }
+    .leftDiv{
+        display: inline-block;
+        position: relative;
+        left: 0;
+        width: 185px;
+        height: 150px;
+        padding: 40px; 
+        border: 1px solid black;
+    }
+    .rightDiv{
+        display: inline-block;
+        position: absolute;
+        right: 0;
+        width: 75%;
+        height: 150px;
+        padding: 40px;
+        border: 1px solid black; 
+    }
+    footer{
+        display: block;
+        font-size: 50px;
+        border: 1px solid black;
+    }
+</style>
+<body>
+    <header>
+        <p>
+            <strong>This is a header.</strong>
+        <p>
+    </header>
+
+    <div class="leftDiv">
+        Look in the box at the right for some information
+    </div>
+    <div class="rightDiv">
+        Here is some information
+    </div>
+
+    <footer>
+        <p>
+            <strong>This is a footer.</strong>
+        <p>
+    </footer>
+</body>
+</html>
